@@ -1,0 +1,28 @@
+{
+  "formacao": [
+    {
+      "curso": "Bacharelado em Ciência da Computação",
+      "instituicao": "Faculdade das Américas (FAM)",
+      "sigla": "FAM",
+      "periodo": "2022 – 2026",
+      "status": ""
+    },
+    {
+      "curso": "Bacharelado em Psicanálise",
+      "instituicao": "Uninter",
+      "sigla": "U",
+      "periodo": "2026 – 2030",
+      "status": "Em andamento"
+    }
+  ],
+  "certificacoes": [
+    { "titulo": "Cibersegurança", "emissor": "HackerSec", "status": "concluido" },
+    { "titulo": "CyberSecurity Specialist", "emissor": "DIO", "status": "concluido" },
+    { "titulo": "Liderança e Gestão de Pessoas", "emissor": "Udemy", "status": "concluido" },
+    { "titulo": "Windows Server 2025", "emissor": "", "status": "concluido" },
+    { "titulo": "ITIL 4 Foundation", "emissor": "Udemy", "status": "andamento" },
+    { "titulo": "COBIT", "emissor": "Udemy", "status": "andamento" },
+    { "titulo": "ISO 27001", "emissor": "Udemy", "status": "andamento" },
+    { "titulo": "Arquitetura de Redes", "emissor": "Udemy", "status": "andamento" }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "axiom",
+    "nome": "AXIOM",
+    "subtitulo": "Sistema de passagem de turno",
+    "descricao": "Aplicação voltada à organização de pendências, incidentes, indicadores operacionais e continuidade entre turnos de suporte.",
+    "tecnologias": [],
+    "imagem": "assets/img/proj-axiom.svg",
+    "repositorio": "",
+    "status": ""
+  },
+  {
+    "id": "infraatlas",
+    "nome": "InfraAtlas",
+    "subtitulo": "Gestão de ativos de TI",
+    "descricao": "Aplicação para gerenciamento de ativos e insumos de TI, inventário, cadastro de equipamentos e rastreabilidade de movimentações.",
+    "tecnologias": [],
+    "imagem": "assets/img/proj-infraatlas.svg",
+    "repositorio": "",
+    "status": ""
+  }
+]

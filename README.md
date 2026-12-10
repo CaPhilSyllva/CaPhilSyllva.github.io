@@ -6,11 +6,26 @@ Compatível com GitHub Pages. Projeto pessoal, não afiliado ao LinkedIn.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório e envie **o conteúdo desta pasta** para a raiz dele (o `index.html` precisa ficar na raiz).
-2. No GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, escolha a branch `main` e a pasta `/ (root)`.
-3. Aguarde alguns minutos. O endereço será `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+O site é estático: não precisa de build, Node.js, PHP, banco de dados nem servidor próprio. Todos os caminhos são relativos, então funciona tanto em `https://SEU-USUARIO.github.io/` (repositório chamado `SEU-USUARIO.github.io`) quanto em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`. A navegação usa `#/` (hash), por isso nenhuma rota depende de configuração do servidor.
 
-Todos os caminhos são relativos, então funciona tanto em `usuario.github.io` quanto em `usuario.github.io/repositorio/`.
+**Passo a passo (recomendado: GitHub Actions)**
+
+1. Crie um repositório público no GitHub. Para ter o endereço `https://SEU-USUARIO.github.io/`, nomeie-o exatamente `SEU-USUARIO.github.io`.
+2. Envie **o conteúdo desta pasta** (incluindo as pastas ocultas `.github` e o arquivo `.nojekyll`) para a raiz do repositório, na branch `main`:
+   ```
+   git init
+   git add .
+   git commit -m "Cauã Network"
+   git branch -M main
+   git remote add origin https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git
+   git push -u origin main
+   ```
+3. No GitHub, abra **Settings → Pages → Build and deployment → Source** e escolha **GitHub Actions**.
+4. Abra a aba **Actions**. O workflow "Publicar no GitHub Pages" roda a cada push na `main` (ou manualmente em *Run workflow*). Ele valida os JSON e os caminhos (`scripts/validate.py`) e publica. Ao terminar, o endereço aparece no resumo do job e em Settings → Pages.
+
+**Alternativa sem Actions:** em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`, e apague a pasta `.github/` para não gerar execuções de workflow desnecessárias.
+
+**Se algo não aparecer após publicar:** aguarde 1 a 2 minutos, atualize com Ctrl+F5 e confira que `index.html` está na raiz do repositório e que os nomes de arquivos têm exatamente a mesma caixa de letras citada nos JSON (o GitHub Pages diferencia maiúsculas de minúsculas). Rode `python3 scripts/validate.py` localmente: ele aponta arquivos ausentes ou com caixa errada.
 
 ## Testar no seu computador
 
@@ -59,7 +74,9 @@ Os PDFs ficam em `assets/docs/`. Para atualizar, substitua os arquivos mantendo 
 ## Estrutura
 
 ```
-index.html
+index.html · 404.html · .nojekyll
+.github/workflows/pages.yml   (publicação via GitHub Actions)
+scripts/validate.py           (valida JSON e caminhos)
 css/style.css
 js/        icons.js · util.js · views.js · main.js
 data/      *.json
