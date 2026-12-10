@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400"><rect width="800" height="400" fill="#f3f6f9"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0a66c2"/></marker></defs>
+<circle cx="400" cy="200" r="120" fill="none" stroke="#0a66c2" stroke-opacity=".25" stroke-width="3" stroke-dasharray="6 8"/>
+<rect x="338" y="56" width="124" height="48" rx="24" fill="#fff" stroke="#0a66c2" stroke-width="2"/><text x="400" y="86" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#0b2540">Descobrir</text>
+<rect x="458" y="176" width="124" height="48" rx="24" fill="#fff" stroke="#0a66c2" stroke-width="2"/><text x="520" y="206" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#0b2540">Priorizar</text>
+<rect x="338" y="296" width="124" height="48" rx="24" fill="#fff" stroke="#0a66c2" stroke-width="2"/><text x="400" y="326" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#0b2540">Corrigir</text>
+<rect x="218" y="176" width="124" height="48" rx="24" fill="#fff" stroke="#0a66c2" stroke-width="2"/><text x="280" y="206" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#0b2540">Verificar</text>
+<text x="400" y="198" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#44546a">gestão de</text><text x="400" y="220" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#44546a">vulnerabilidades</text></svg>

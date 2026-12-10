@@ -1,0 +1,39 @@
+{
+  "destaques": ["Suporte N1/N2", "WMS", "Zabbix", "Windows Server", "Linux", "Python", "PowerShell", "ITAM"],
+  "categorias": [
+    {
+      "titulo": "Infraestrutura e sistemas",
+      "itens": [
+        { "nome": "Windows Server" }, { "nome": "Linux" }, { "nome": "Redes" },
+        { "nome": "WMS" }, { "nome": "Sorter" }, { "nome": "Troubleshooting" }, { "nome": "Suporte N1/N2" }
+      ]
+    },
+    {
+      "titulo": "Monitoramento e segurança",
+      "itens": [
+        { "nome": "Zabbix" }, { "nome": "Wireshark" }, { "nome": "Nmap" }, { "nome": "OpenVAS" },
+        { "nome": "Cibersegurança" }, { "nome": "Segurança da informação" }
+      ]
+    },
+    {
+      "titulo": "Automação e desenvolvimento",
+      "itens": [
+        { "nome": "Python", "nivel": "Intermediário" },
+        { "nome": "PowerShell", "nivel": "Intermediário" },
+        { "nome": "SQL", "nivel": "Básico/intermediário" }
+      ]
+    },
+    {
+      "titulo": "Gestão e operações",
+      "itens": [
+        { "nome": "ITAM" }, { "nome": "Gestão de incidentes" }, { "nome": "SLA" },
+        { "nome": "Documentação técnica" }, { "nome": "Liderança de equipes" }
+      ]
+    }
+  ],
+  "interesses": {
+    "titulo": "Interesses profissionais",
+    "nota": "Áreas de interesse e desenvolvimento. Não representam experiência profissional comprovada nem certificação.",
+    "itens": ["Cloud Computing", "Cloud Architecture", "Cybersecurity", "Infrastructure Engineering"]
+  }
+}

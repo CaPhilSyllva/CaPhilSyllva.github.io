@@ -1,0 +1,55 @@
+{
+  "nome": "Cauã Philip Silva",
+  "nomeCurto": "Cauã",
+  "headline": "Tech Lead | IT Infrastructure | Cloud | Cybersecurity",
+  "localizacao": "Jundiaí, São Paulo, Brasil",
+  "foto": "assets/img/avatar.jpg",
+  "capa": "assets/img/cover.svg",
+  "disponibilidade": {
+    "ativo": false,
+    "texto": "Aberto a oportunidades"
+  },
+  "sobre": [
+    "Profissional de Tecnologia da Informação com experiência em suporte técnico N1/N2, infraestrutura e operações de TI em ambiente logístico de alta disponibilidade. Atuação na sustentação de sistemas corporativos, diagnóstico de incidentes, monitoramento de infraestrutura, gestão de ativos e coordenação de equipes técnicas.",
+    "Evolução profissional de Auxiliar de TI para Líder de TI, com experiência em documentação técnica, padronização de processos, treinamento de equipes e melhoria contínua.",
+    "Interesses em infraestrutura, computação em nuvem, arquitetura de sistemas e cibersegurança."
+  ],
+  "contato": {
+    "_instrucoes": "Preencha 'email' e 'github' quando quiser exibi-los. Campos vazios não aparecem no site. O botão 'Entrar em contato' usa o e-mail (mailto) se existir; caso contrário, o telefone (tel).",
+    "telefone": "(11) 97816-5498",
+    "telefoneLink": "+5511978165498",
+    "email": "",
+    "github": "",
+    "localizacao": "Jundiaí, São Paulo, Brasil"
+  },
+  "idiomas": [
+    {
+      "nome": "Português",
+      "nivel": "Nativo"
+    },
+    {
+      "nome": "Inglês",
+      "nivel": "Técnico/leitura — intermediário"
+    }
+  ],
+  "curriculos": [
+    {
+      "id": "infra",
+      "titulo": "Analista de Infraestrutura",
+      "subtitulo": "Suporte avançado · Operações de TI",
+      "descricao": "Ênfase em infraestrutura, monitoramento, redes, ativos de TI e operações em ambiente logístico.",
+      "arquivo": "assets/docs/curriculo-analista-infraestrutura.pdf",
+      "nomeDownload": "Curriculo_Caua_Philip_Silva_Analista_Infraestrutura.pdf"
+    },
+    {
+      "id": "sistemas",
+      "titulo": "Analista de Sistemas",
+      "subtitulo": "Sustentação de sistemas · Análise de incidentes",
+      "descricao": "Ênfase em sustentação de WMS e Sorter, análise de incidentes, integrações, dados e automação.",
+      "arquivo": "assets/docs/curriculo-analista-sistemas.pdf",
+      "nomeDownload": "Curriculo_Caua_Philip_Silva_Analista_Sistemas.pdf"
+    }
+  ],
+  "recomendacoes": [],
+  "_recomendacoes_formato": "Cada item: {\"autor\":\"Nome\",\"cargo\":\"Cargo e empresa\",\"data\":\"2026-01\",\"texto\":\"Texto da recomendação\"}. Só publique recomendações reais."
+}

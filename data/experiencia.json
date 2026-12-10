@@ -1,0 +1,39 @@
+[
+  {
+    "empresa": "Refrio Armazéns Gerais S.A.",
+    "sigla": "R",
+    "cargos": [
+      {
+        "cargo": "Líder de TI",
+        "inicio": "2026-04",
+        "fim": null,
+        "responsabilidades": [
+          "Sustentação de sistemas WMS e automações de Sorter.",
+          "Diagnóstico e acompanhamento de incidentes críticos.",
+          "Coordenação das atividades técnicas do turno.",
+          "Gestão e auditoria de ativos de TI.",
+          "Acompanhamento de indicadores e SLA.",
+          "Documentação técnica e treinamento de colaboradores.",
+          "Padronização de processos e melhoria contínua."
+        ],
+        "resultado": "Contribuição para a redução de 50% nas reincidências de chamados em dois meses, por meio de documentação técnica, treinamento estruturado e implantação do ShiftlyOS como ferramenta de handover.",
+        "competencias": ["WMS", "Sorter", "ITAM", "SLA", "Gestão de incidentes", "Liderança de equipes", "Documentação técnica"]
+      },
+      {
+        "cargo": "Auxiliar de TI",
+        "inicio": "2024-09",
+        "fim": "2026-03",
+        "responsabilidades": [
+          "Suporte técnico N1/N2.",
+          "Sustentação de WMS e Sorter.",
+          "Monitoramento de infraestrutura com Zabbix.",
+          "Diagnóstico de falhas de conectividade.",
+          "Gestão de chamados pelo Movidesk.",
+          "Inventário e controle de ativos."
+        ],
+        "resultado": "",
+        "competencias": ["Suporte N1/N2", "Zabbix", "Movidesk", "WMS", "Sorter", "Troubleshooting"]
+      }
+    ]
+  }
+]

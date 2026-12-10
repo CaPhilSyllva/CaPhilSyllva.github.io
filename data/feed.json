@@ -1,0 +1,58 @@
+[
+  {
+    "id": "p6",
+    "demo": true,
+    "data": "2026-12-08",
+    "tema": "Aprendizados técnicos",
+    "texto": "Método de troubleshooting que gosto de seguir: 1) confirmar o sintoma, 2) delimitar o escopo (quem e o que é afetado), 3) separar a camada do problema (física, rede, sistema, aplicação), 4) testar uma hipótese por vez, 5) registrar a causa e a solução na base de conhecimento. O passo 5 é o que evita o mesmo chamado voltar.",
+    "imagem": "",
+    "comentarios": []
+  },
+  {
+    "id": "p5",
+    "demo": true,
+    "data": "2026-12-03",
+    "tema": "Projetos pessoais",
+    "texto": "InfraAtlas: projeto de aplicação para gerenciar ativos e insumos de TI, com inventário, cadastro de equipamentos e rastreabilidade de movimentações. A ideia é saber, a qualquer momento, onde cada item está e com quem.",
+    "imagem": "assets/img/proj-infraatlas.svg",
+    "comentarios": []
+  },
+  {
+    "id": "p4",
+    "demo": true,
+    "data": "2026-11-27",
+    "tema": "Automação de processos",
+    "texto": "Automação não precisa começar grande. Uma rotina repetitiva de suporte, como coletar informações de uma estação ou gerar um relatório diário, já vale um script em PowerShell ou Python. O ganho vem de padronizar o resultado, e não só de poupar tempo.",
+    "imagem": "",
+    "comentarios": [
+      { "autor": "Visitante (exemplo)", "texto": "Comentário demonstrativo: o espaço de comentários do feed é apenas ilustrativo." }
+    ]
+  },
+  {
+    "id": "p3",
+    "demo": true,
+    "data": "2026-11-20",
+    "tema": "Computação em nuvem",
+    "texto": "Cloud é uma área de interesse e desenvolvimento para mim, ainda sem experiência profissional comprovada ou certificação. Um conceito por onde estou começando: o modelo de responsabilidade compartilhada, em que o provedor cuida da infraestrutura da nuvem e o cliente cuida do que coloca nela, como dados, acessos e configurações.",
+    "imagem": "",
+    "comentarios": []
+  },
+  {
+    "id": "p2",
+    "demo": true,
+    "data": "2026-11-13",
+    "tema": "Estudos de cibersegurança",
+    "texto": "Nota de estudo: gestão de vulnerabilidades funciona melhor como ciclo do que como evento único. Descobrir (inventário e varreduras com ferramentas como Nmap e OpenVAS), priorizar por risco, corrigir e verificar se a correção funcionou. Sem inventário atualizado, o primeiro passo já fica comprometido.",
+    "imagem": "assets/img/post-vulnerabilidades.svg",
+    "comentarios": []
+  },
+  {
+    "id": "p1",
+    "demo": true,
+    "data": "2026-11-06",
+    "tema": "Projetos de infraestrutura",
+    "texto": "Passagem de turno também é assunto de infraestrutura. Em uma operação logística de alta disponibilidade, o que uma equipe deixa registrado para a próxima influencia diretamente a recorrência de incidentes. Documentação técnica, treinamento estruturado e o ShiftlyOS como ferramenta de handover contribuíram para reduzir em 50% as reincidências de chamados em dois meses.",
+    "imagem": "",
+    "comentarios": []
+  }
+]
