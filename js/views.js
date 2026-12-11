@@ -2,8 +2,9 @@
 let D = {};
 
 /* ================= Helpers ================= */
+const httpsUrl = u => { const v = safeUrl(u); return /^https:\/\//i.test(v) ? v : ''; };
 const photo = (cls = '', size = 48) =>
-  `<img class="avatar ${cls}" src="${esc(D.perfil.foto)}" width="${size}" height="${size}" alt="Foto de ${esc(D.perfil.nome)}">`;
+  `<img class="avatar ${cls}" src="${esc(safeUrl(D.perfil.foto))}" width="${size}" height="${size}" alt="Foto de ${esc(D.perfil.nome)}">`;
 
 function contatoPrincipal() {
   const c = D.perfil.contato;
@@ -18,8 +19,8 @@ function contactBtn(cls = 'btn btn-primary', label = 'Entrar em contato') {
 }
 function cvLinks(cv, small = true) {
   const c = small ? 'btn btn-outline btn-sm' : 'btn btn-outline';
-  return `<a class="${c}" href="${esc(cv.arquivo)}" target="_blank" rel="noopener">${icon('eye', 16)} Visualizar</a>
-          <a class="btn btn-primary ${small ? 'btn-sm' : ''}" href="${esc(cv.arquivo)}" download="${esc(cv.nomeDownload)}">${icon('download', 16)} Baixar</a>`;
+  return `<a class="${c}" href="${esc(safeUrl(cv.arquivo))}" target="_blank" rel="noopener noreferrer">${icon('eye', 16)} Visualizar</a>
+          <a class="btn btn-primary ${small ? 'btn-sm' : ''}" href="${esc(safeUrl(cv.arquivo))}" download="${esc(cv.nomeDownload)}">${icon('download', 16)} Baixar</a>`;
 }
 function resumeMenuBtn(cls = 'btn btn-outline') {
   return `<span class="pop-anchor"><button class="${cls}" data-action="resume-menu" aria-haspopup="true" aria-expanded="false">Baixar currículo ${icon('chevron', 16)}</button></span>`;
@@ -50,7 +51,7 @@ function demoBanner(text) {
 function miniProfile() {
   const p = D.perfil, s = stats();
   return `<section class="card mini">
-    <div class="mini-cover" style="background-image:url('${esc(p.capa)}')"></div>
+    <div class="mini-cover" data-bg="${esc(safeUrl(p.capa))}"></div>
     <a class="mini-avatar" href="#/perfil" aria-label="Ver perfil">${photo('', 72)}</a>
     <div class="mini-body">
       <a class="mini-name" href="#/perfil">${esc(p.nome)}</a>
@@ -70,13 +71,14 @@ function shortcuts() {
 }
 function sideCards() {
   const p = D.perfil, c = p.contato, cert = D.formacao.certificacoes;
+  const gh = httpsUrl(c.github);
   const ok = cert.filter(x => x.status === 'concluido');
   const and = cert.filter(x => x.status === 'andamento');
   return `
   <section class="card side-card"><h3>Apresentação</h3><p class="side-text">${esc(p.sobre[0])}</p><a class="link-more" href="#/perfil/sobre">Ver perfil completo</a></section>
   <section class="card side-card"><h3>Competências em destaque</h3><div class="chips">${D.competencias.destaques.map(s => `<a class="chip" href="#/perfil/competencias">${esc(s)}</a>`).join('')}</div></section>
   <section class="card side-card"><h3>Projetos relevantes</h3>${D.projetos.map(pr => `
-    <a class="side-proj" href="#/perfil/projetos"><img src="${esc(pr.imagem)}" alt="" width="56" height="56"><span><b>${esc(pr.nome)}</b><small>${esc(pr.subtitulo)}</small></span></a>`).join('')}</section>
+    <a class="side-proj" href="#/perfil/projetos"><img src="${esc(safeUrl(pr.imagem))}" alt="" width="56" height="56"><span><b>${esc(pr.nome)}</b><small>${esc(pr.subtitulo)}</small></span></a>`).join('')}</section>
   <section class="card side-card"><h3>Certificações</h3>
     <ul class="side-list">${ok.slice(0, 4).map(x => `<li>${icon('check', 16, 'ok')}<span>${esc(x.titulo)}${x.emissor ? ` <small>· ${esc(x.emissor)}</small>` : ''}</span></li>`).join('')}</ul>
     <p class="side-sub">${and.length} em andamento: ${and.map(x => esc(x.titulo)).join(', ')}.</p>
@@ -85,7 +87,7 @@ function sideCards() {
     <ul class="side-list contact">
       ${c.telefone ? `<li>${icon('phone', 16)}<a href="tel:${esc(c.telefoneLink)}">${esc(c.telefone)}</a></li>` : ''}
       ${c.email ? `<li>${icon('mail', 16)}<a href="mailto:${esc(c.email)}">${esc(c.email)}</a></li>` : ''}
-      ${c.github ? `<li>${icon('github', 16)}<a href="${esc(c.github)}" target="_blank" rel="noopener">${esc(c.github.replace(/^https?:\/\//, ''))}</a></li>` : ''}
+      ${gh ? `<li>${icon('github', 16)}<a href="${esc(gh)}" target="_blank" rel="noopener noreferrer">${esc(gh.replace(/^https:\/\//, ''))}</a></li>` : ''}
       <li>${icon('pin', 16)}<span>${esc(c.localizacao)}</span></li>
     </ul></section>`;
 }
@@ -110,7 +112,7 @@ function postHtml(po) {
     ${po.demo ? `<div class="demo-tag">${icon('info', 14)} Exemplo demonstrativo</div>` : ''}
     <div class="post-text ${long ? 'clamp' : ''}">${esc(po.texto)} <span class="hashtag">${esc(tag)}</span></div>
     ${long ? `<button class="see-more" data-action="see-more">…ver mais</button>` : ''}
-    ${po.imagem ? `<img class="post-img" src="${esc(po.imagem)}" alt="Imagem da publicação: ${esc(po.tema)}" loading="lazy">` : ''}
+    ${po.imagem ? `<img class="post-img" src="${esc(safeUrl(po.imagem))}" alt="Imagem da publicação: ${esc(po.tema)}" loading="lazy">` : ''}
     <div class="post-stats" hidden></div>
     <div class="post-actions">
       <div class="react-wrap">
@@ -158,9 +160,9 @@ function profileHeader() {
   const disp = p.disponibilidade && p.disponibilidade.ativo
     ? `<div class="open-box"><b>${esc(p.disponibilidade.texto || 'Aberto a oportunidades')}</b><span>Perfis de vaga: ${p.curriculos.map(c => esc(c.titulo)).join(' · ')}</span></div>` : '';
   return `<section class="card profile-head">
-    <div class="cover" style="background-image:url('${esc(p.capa)}')" role="img" aria-label="Imagem de capa"></div>
+    <div class="cover" data-bg="${esc(safeUrl(p.capa))}" role="img" aria-label="Imagem de capa"></div>
     <div class="ph-body">
-      <img class="ph-avatar avatar" src="${esc(p.foto)}" width="152" height="152" alt="Foto de ${esc(p.nome)}">
+      <img class="ph-avatar avatar" src="${esc(safeUrl(p.foto))}" width="152" height="152" alt="Foto de ${esc(p.nome)}">
       <div class="ph-orgs">
         <a href="#/perfil/experiencia">${logoBox(emp.sigla)}<span>${esc(emp.empresa)}</span></a>
         <a href="#/perfil/formacao">${logoBox(form.sigla)}<span>${esc(form.instituicao)}</span></a>
@@ -225,14 +227,14 @@ function certSection() {
 function projectsSection() {
   const cards = D.projetos.map(pr => `
     <article class="proj" id="proj-${esc(pr.id)}">
-      <img src="${esc(pr.imagem)}" alt="Capa do projeto ${esc(pr.nome)}" loading="lazy">
+      <img src="${esc(safeUrl(pr.imagem))}" alt="Capa do projeto ${esc(pr.nome)}" loading="lazy">
       <div class="proj-body">
         <h3>${esc(pr.nome)}</h3>
         <p class="proj-sub">${esc(pr.subtitulo)}</p>
         <p>${esc(pr.descricao)}</p>
         ${pr.status ? `<p class="proj-row"><b>Status:</b> <span class="pill">${esc(pr.status)}</span></p>` : ''}
         ${pr.tecnologias && pr.tecnologias.length ? `<div class="chips">${pr.tecnologias.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
-        ${pr.repositorio ? `<a class="btn btn-outline btn-sm" href="${esc(pr.repositorio)}" target="_blank" rel="noopener">${icon('github', 16)} Repositório</a>` : ''}
+        ${httpsUrl(pr.repositorio) ? `<a class="btn btn-outline btn-sm" href="${esc(httpsUrl(pr.repositorio))}" target="_blank" rel="noopener noreferrer">${icon('github', 16)} Repositório</a>` : ''}
       </div>
     </article>`).join('');
   return sec('projetos', 'Projetos', `<div class="proj-grid">${cards}</div>`);
@@ -264,11 +266,11 @@ function resumesSection() {
 }
 function contactRows() {
   const c = D.perfil.contato;
-  const row = (ic, label, val, href, copy) => `<div class="c-row">${icon(ic, 22)}<div><b>${label}</b>${href ? `<a href="${esc(href)}" ${href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${esc(val)}</a>` : `<span>${esc(val)}</span>`}</div>${copy ? `<button class="icon-btn" data-action="copy" data-copy="${esc(copy)}" aria-label="Copiar ${label}">${icon('copy', 18)}</button>` : ''}</div>`;
+  const row = (ic, label, val, href, copy) => `<div class="c-row">${icon(ic, 22)}<div><b>${label}</b>${href ? `<a href="${esc(href)}" ${href.startsWith('https') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${esc(val)}</a>` : `<span>${esc(val)}</span>`}</div>${copy ? `<button class="icon-btn" data-action="copy" data-copy="${esc(copy)}" aria-label="Copiar ${label}">${icon('copy', 18)}</button>` : ''}</div>`;
   return [
     c.telefone ? row('phone', 'Telefone', c.telefone, 'tel:' + c.telefoneLink, c.telefone) : '',
     c.email ? row('mail', 'E-mail', c.email, 'mailto:' + c.email, c.email) : '',
-    c.github ? row('github', 'GitHub', c.github.replace(/^https?:\/\//, ''), c.github, c.github) : '',
+    httpsUrl(c.github) ? row('github', 'GitHub', httpsUrl(c.github).replace(/^https:\/\//, ''), httpsUrl(c.github), httpsUrl(c.github)) : '',
     row('pin', 'Localização', c.localizacao, '', '')
   ].join('');
 }
@@ -363,7 +365,7 @@ function navHtml() {
     </ul>
     <div class="nav-item nav-me" data-nav="eu">
       <button class="nav-link" data-action="me-menu" aria-haspopup="true" aria-expanded="false">
-        <img class="avatar" src="${esc(p.foto)}" width="24" height="24" alt=""><span>Eu ${icon('chevron', 12)}</span>
+        <img class="avatar" src="${esc(safeUrl(p.foto))}" width="24" height="24" alt=""><span>Eu ${icon('chevron', 12)}</span>
       </button>
     </div>
   </div>`;

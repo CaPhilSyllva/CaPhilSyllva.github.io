@@ -4,6 +4,17 @@ const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'o
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+/* Lista de permissão: https:, mailto:, tel:, âncoras e caminhos relativos simples.
+   Bloqueia javascript:, data:, //host, /absoluto, "..", barras invertidas, aspas, parênteses e espaços. */
+function safeUrl(u) {
+  u = String(u == null ? '' : u).trim();
+  if (!u || u.length > 2048) return '';
+  if (/^https:\/\/[^\s"'<>`()\\]+$/i.test(u)) return u;
+  if (/^mailto:[^\s"'<>`()\\]+$/i.test(u) || /^tel:\+?[0-9()\-. ]+$/i.test(u)) return u;
+  if (/^#[\w\-\/]*$/.test(u)) return u;
+  if (/^[A-Za-z0-9_.~%\-][A-Za-z0-9_.~%\-\/]*$/.test(u) && !u.split('/').includes('..')) return u;
+  return '';
+}
 function norm(s) {
   return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }

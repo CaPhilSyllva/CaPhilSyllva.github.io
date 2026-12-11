@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="js/guard.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cauã Philip Silva | Cauã Network</title>
   <meta name="description" content="Perfil profissional de Cauã Philip Silva: Tech Lead, infraestrutura de TI, cibersegurança. Experiência, formação, projetos e currículos.">
@@ -18,7 +21,7 @@
   <footer id="footer" class="footer"></footer>
   <div id="overlay"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <noscript><p style="padding:24px;text-align:center">Este site precisa de JavaScript habilitado para exibir o perfil.</p></noscript>
+  <noscript><p class="noscript">Este site precisa de JavaScript habilitado para exibir o perfil.</p></noscript>
   <script src="js/icons.js"></script>
   <script src="js/util.js"></script>
   <script src="js/views.js"></script>

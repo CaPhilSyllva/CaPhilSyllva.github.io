@@ -151,7 +151,7 @@ a.chip:hover { background: rgba(0,0,0,.06); border-color: var(--text); color: va
 .hashtag { color: var(--blue); font-weight: 600; }
 .see-more { margin: 0 16px 6px; color: var(--text2); font-size: 14px; }
 .see-more:hover { color: var(--blue); text-decoration: underline; }
-.post-img { display: block; width: 100%; margin-top: 8px; background: #eef2f6; }
+.post-img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; margin-top: 8px; background: #eef2f6; }
 .post-stats { padding: 8px 16px; font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--line); }
 .post-stats[hidden] { display: none; }
 .post-actions { display: flex; justify-content: space-between; padding: 4px 8px; }
@@ -381,3 +381,4 @@ a.chip:hover { background: rgba(0,0,0,.06); border-color: var(--text); color: va
   .ph-actions .btn { flex: 1 1 auto; }
 }
 @media (max-width: 380px) { .composer-actions span { display: none; } .act span:not(.emo) { display: none; } }
+.noscript { padding: 24px; text-align: center; }

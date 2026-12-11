@@ -29,16 +29,25 @@ function render() {
     default: html = viewHome(); title = `${D.perfil.nome} | Cauã Network`;
   }
   view.innerHTML = html;
+  applyBackgrounds(view);
   document.title = title;
   document.querySelectorAll('.nav-item').forEach(li => li.classList.toggle('active', li.dataset.nav === nav));
   const target = (name === 'perfil' && arg) ? document.getElementById(arg)
     : (name === 'feed' && arg) ? document.getElementById('post-' + arg) : null;
   if (target) {
-    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
     if (name === 'feed') target.classList.add('flash');
   } else {
     window.scrollTo(0, 0);
   }
+}
+
+/* Imagens de fundo via CSSOM (a CSP não permite atributos style inline). */
+function applyBackgrounds(root) {
+  root.querySelectorAll('[data-bg]').forEach(el => {
+    const u = safeUrl(el.dataset.bg);
+    if (u) el.style.backgroundImage = 'url(' + JSON.stringify(u) + ')';
+  });
 }
 
 /* ---------- Ações (delegação de eventos) ---------- */
